@@ -1,0 +1,181 @@
+/**
+ * Mock data for the V0 prototype. Every [PRICE], [TIME], [N] and
+ * [MEETING POINT] placeholder in the concept PDF is filled in here with
+ * plausible values. Swap this file for real API calls later.
+ */
+
+export type ClubId = 'rlc' | 'horizen';
+export type Billing = 'monthly' | 'annual';
+export type SessionKind = 'run' | 'lift';
+
+export type Club = {
+  id: ClubId;
+  kind: 'Run club' | 'Gym';
+  name: string;
+  short: string;
+  tagline: string;
+  blurb: string;
+  /** Longer "about" copy for the club page. One string per paragraph. */
+  description: string[];
+  /** Photos for the club page gallery (local requires). Empty when we have none. */
+  gallery: number[];
+  area: string;
+  address: string;
+  distance: string;
+  rating: number;
+  reviews: number;
+  tags: string[];
+  /** Map position. */
+  coord: { latitude: number; longitude: number };
+  /** One-line hook for the map card. */
+  next: string;
+};
+
+export const clubs: Record<ClubId, Club> = {
+  rlc: {
+    id: 'rlc',
+    kind: 'Run club',
+    name: 'Running Late Club',
+    short: 'RLC',
+    tagline: 'Rather late than never',
+    blurb: "Africa's largest social run club.",
+    description: [
+      'Running Late Club started on the Sea Point promenade as a few friends who were always a little behind schedule. It is now the biggest social run club in Africa, with hundreds of runners turning up every week.',
+      'Every run is open to all levels. Pacers lead each group, routes follow the Atlantic coast, and nobody gets left behind. Come for the run, stay for the coffee after.',
+    ],
+    gallery: [
+      require('@/assets/images/clubs/rlc/gallery-1.jpg'),
+      require('@/assets/images/clubs/rlc/gallery-2.jpg'),
+      require('@/assets/images/clubs/rlc/gallery-3.jpg'),
+      require('@/assets/images/clubs/rlc/gallery-4.jpg'),
+      require('@/assets/images/clubs/rlc/gallery-5.jpg'),
+      require('@/assets/images/clubs/rlc/gallery-6.jpg'),
+    ],
+    area: 'Clifton',
+    address: 'Glen Country Club, Clifton',
+    distance: '1.4 km',
+    rating: 4.9,
+    reviews: 214,
+    tags: ['All levels', 'Coastal routes', 'Varying distances', 'Pacers every run'],
+    coord: { latitude: -33.9365, longitude: 18.3792 },
+    next: 'Next: Wed 6:00 PM',
+  },
+  horizen: {
+    id: 'horizen',
+    kind: 'Gym',
+    name: 'Horizen Gym',
+    short: 'HZN',
+    tagline: 'Better than yesterday',
+    blurb: 'Boutique strength floor on Main Road.',
+    description: [
+      'Horizen is a boutique strength gym on Main Road, Sea Point. Racks, platforms and boxing bags, without the crowds of a big-box gym.',
+      'Coaches are on the floor during the day, and off-peak passes make it easy to try a couple of weeks before committing.',
+    ],
+    gallery: [],
+    area: 'Sea Point',
+    address: '126 Main Road, Sea Point',
+    distance: '0.8 km',
+    rating: 4.9,
+    reviews: 192,
+    tags: ['Strength floor', 'Boxing bags', 'Off-peak passes'],
+    coord: { latitude: -33.9178, longitude: 18.3866 },
+    next: 'Two-week pass · R599',
+  },
+};
+
+export const clubList = [clubs.rlc, clubs.horizen];
+
+export const city = 'Cape Town';
+
+export const mapRegion = { latitude: -33.9275, longitude: 18.3865, latitudeDelta: 0.042, longitudeDelta: 0.042 };
+
+/** The prototype's week. Mon 17 – Sun 23, with Wednesday as "today". */
+export const week = [
+  { key: 'mon', short: 'Mon', letter: 'M', date: 17, name: 'Monday' },
+  { key: 'tue', short: 'Tue', letter: 'T', date: 18, name: 'Tuesday' },
+  { key: 'wed', short: 'Wed', letter: 'W', date: 19, name: 'Wednesday' },
+  { key: 'thu', short: 'Thu', letter: 'T', date: 20, name: 'Thursday' },
+  { key: 'fri', short: 'Fri', letter: 'F', date: 21, name: 'Friday' },
+  { key: 'sat', short: 'Sat', letter: 'S', date: 22, name: 'Saturday' },
+  { key: 'sun', short: 'Sun', letter: 'S', date: 23, name: 'Sunday' },
+] as const;
+
+/** Index into `week` for "today". */
+export const TODAY = 2;
+
+export type Session = {
+  id: string;
+  club: ClubId;
+  kind: SessionKind;
+  day: number; // index into `week`
+  title: string;
+  time: string;
+  place: string;
+  note: string;
+  going: number;
+  cap?: number;
+  evening?: boolean;
+  /** Per-session price for anyone not on Track+. */
+  dropIn?: number;
+};
+
+export const sessions: Session[] = [
+  { id: 'rlc-mon', club: 'rlc', kind: 'run', day: 0, title: 'Recovery jog', time: '6:00 AM', place: 'Sea Point Promenade', note: 'Easy pace', going: 64 },
+  { id: 'hzn-mon', club: 'horizen', kind: 'lift', day: 0, title: 'Strength floor', time: '7:00 AM', place: 'Horizen Gym', note: 'Coached', going: 14, cap: 18 },
+  { id: 'rlc-tue', club: 'rlc', kind: 'run', day: 1, title: 'Tempo intervals', time: '5:45 PM', place: 'Green Point Park', note: 'Intermediate', going: 88, evening: true },
+  { id: 'hzn-tue', club: 'horizen', kind: 'lift', day: 1, title: 'Hybrid conditioning', time: '6:30 PM', place: 'Horizen Gym', note: 'All levels', going: 16, cap: 20, evening: true },
+  { id: 'rlc-wed', club: 'rlc', kind: 'run', day: 2, title: 'Wednesday social run', time: '6:00 PM', place: 'Glen Country Club', note: 'All paces', going: 312, evening: true },
+  { id: 'hzn-wed', club: 'horizen', kind: 'lift', day: 2, title: 'Open floor', time: '10:00 AM', place: 'Horizen Gym', note: 'Off-peak', going: 9 },
+  { id: 'rlc-thu', club: 'rlc', kind: 'run', day: 3, title: 'Signal Hill repeats', time: '6:00 AM', place: 'Signal Hill Road', note: 'Hills', going: 41 },
+  { id: 'hzn-thu', club: 'horizen', kind: 'lift', day: 3, title: 'Boxing & bags', time: '6:00 PM', place: 'Horizen Gym', note: 'All levels', going: 12, cap: 16, evening: true },
+  { id: 'rlc-fri', club: 'rlc', kind: 'run', day: 4, title: 'Friday track', time: '5:30 PM', place: 'Green Point Athletics Track', note: 'Capped', going: 48, cap: 60, evening: true, dropIn: 60 },
+  { id: 'rlc-sat', club: 'rlc', kind: 'run', day: 5, title: 'Saturday long run', time: '7:00 AM', place: 'Mouille Point Lighthouse', note: '10–21 km', going: 156 },
+  { id: 'hzn-sat', club: 'horizen', kind: 'lift', day: 5, title: 'Weekend strength', time: '9:00 AM', place: 'Horizen Gym', note: 'Coached', going: 15, cap: 18 },
+  { id: 'rlc-sun', club: 'rlc', kind: 'run', day: 6, title: 'Coffee run', time: '8:00 AM', place: 'Camps Bay Beachfront', note: 'Chatty pace', going: 97 },
+];
+
+export type Tier = {
+  id: string;
+  name: string;
+  /** Monthly price in rand (0 = free). */
+  monthly: number;
+  /** Per-month price when billed annually. */
+  annual: number;
+  description: string;
+  trackIncluded: boolean;
+};
+
+export const tiers: Tier[] = [
+  { id: 'social', name: 'Social', monthly: 0, annual: 0, description: 'Wednesday social runs. Turn up, run, meet the crew.', trackIncluded: false },
+  { id: 'member', name: 'Member', monthly: 250, annual: 210, description: 'Every social run, Friday track and member pricing on events.', trackIncluded: false },
+  { id: 'track', name: 'Track+', monthly: 450, annual: 375, description: 'Everything in Member, plus priority on capped track sessions.', trackIncluded: true },
+];
+
+export type Pass = {
+  id: string;
+  label: string;
+  /** Short label for CTAs, e.g. "two-week pass". */
+  cta: string;
+  price: number;
+  detail: string;
+  exclusive?: boolean;
+};
+
+export const horizenPasses: Pass[] = [
+  { id: 'two-week', label: 'Two weeks', cta: 'two-week pass', price: 599, detail: 'Full access for 14 days', exclusive: true },
+  { id: 'day', label: 'Day', cta: 'day pass', price: 120, detail: 'One visit' },
+  { id: 'week', label: 'Week', cta: 'week pass', price: 380, detail: '7 days' },
+  { id: 'month', label: 'Month', cta: 'month pass', price: 990, detail: '30 days' },
+  { id: 'holiday', label: 'Holiday', cta: 'holiday pass', price: 750, detail: '21 days' },
+];
+
+export function formatRand(n: number) {
+  if (n === 0) return 'Free';
+  return `R${n.toLocaleString('en-ZA').replace(/ |,/g, ' ')}`;
+}
+
+/** "Free" or "R250/mo" for the chosen billing period. */
+export function tierPrice(t: Tier, billing: Billing) {
+  const n = billing === 'monthly' ? t.monthly : t.annual;
+  return n === 0 ? 'Free' : `${formatRand(n)}/mo`;
+}
